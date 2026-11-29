@@ -102,7 +102,7 @@ function renderLogs(records) {
   if (countEl) countEl.textContent = t("audit.totalPrefix") + _auditTotal + t("audit.totalSuffix");
 
   if (!records.length) {
-    if (body) body.innerHTML = "";
+    if (body) body.replaceChildren();
     if (empty) empty.style.display = "block";
     updatePagination();
     return;
@@ -152,7 +152,11 @@ requireAuth(function (role) {
 
   $("auditQueryBtn").addEventListener("click", doQuery);
   $("auditSenderFilter").addEventListener("keydown", function (e) {
-    if (e.key === "Enter") doQuery();
+    if (e.key === "Enter") {
+      if (e.isComposing || e.keyCode === 229) return;
+      e.preventDefault();
+      doQuery();
+    }
   });
   $("auditTypeFilter").addEventListener("change", doQuery);
 

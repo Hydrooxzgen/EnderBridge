@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EnderBridge Web 管理 - 登录</title>
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="/static/css/style.css">
-<script>document.documentElement.setAttribute('data-theme',localStorage.getItem('enderbridge_theme')||(window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'));</script>
+<script>(function(){try{var t=localStorage.getItem("enderbridge_theme");var m=document.querySelector('meta[name="color-scheme"]');if(t==="light"||t==="dark"){if(m)m.content=t;document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme:light)").matches){document.documentElement.setAttribute("data-theme","light");}else{document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
 </head>
 <body>
 <div id="loginView" class="show">
@@ -23,9 +24,9 @@
     <button id="guestBtn" type="button" class="guest-btn" data-i18n="login.guest">以访客身份浏览 (Guest)</button>
     <div class="login-msg" id="loginMsg"></div>
     <div class="login-hint" id="loginHint" data-i18n="login.hint">首次启动时终端会显示 admin 的随机密码。<br>访客账号 guest 无需密码,仅可查看仪表盘和 Mod 列表。</div>
-    <div class="row gap-10" style="margin-top:12px;justify-content:center;">
-      <button class="theme-toggle" id="themeToggle" style="justify-content:center;"><span class="theme-icon">🌙</span><span class="theme-label">深色模式</span></button>
-      <button class="theme-toggle lang-toggle" style="justify-content:center;"><span class="lang-label">🌐 EN</span></button>
+    <div class="row gap-10" style="margin-top:16px;justify-content:center;">
+      <button type="button" class="theme-toggle" id="themeToggle"><span class="theme-icon">🌙</span><span class="theme-label">深色模式</span></button>
+      <button type="button" class="theme-toggle lang-toggle"><span class="lang-label">🌐 EN</span></button>
     </div>
   </div>
 </div>
@@ -65,7 +66,7 @@
         $("loginMsg").textContent = t("login.noConn");
       });
   });
-  $("passwordInput").addEventListener("keydown", function(e) { if (e.key === "Enter") doLogin(); });
+  $("passwordInput").addEventListener("keydown", function(e) { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); doLogin(); } });
   initTheme();
   initLang();
 

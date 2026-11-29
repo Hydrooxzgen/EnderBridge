@@ -111,7 +111,7 @@ function renderEntry(record) {
 function renderAll() {
   var viewer = $("logViewer");
   if (!viewer) return;
-  viewer.innerHTML = "";
+  viewer.replaceChildren();
   _logLines.forEach(function (r) { renderEntry(r); });
   updateLogCount();
 }
@@ -441,7 +441,7 @@ if (logClearBtn) {
   logClearBtn.addEventListener("click", function () {
     _logLines = [];
     var viewer = $("logViewer");
-    if (viewer) viewer.innerHTML = "";
+    if (viewer) viewer.replaceChildren();
     updateLogCount();
   });
 }
@@ -465,7 +465,7 @@ function loadActionButtons() {
 function renderActionButtons() {
   var bar = $("actionButtonsBar");
   if (!bar) return;
-  bar.innerHTML = "";
+  bar.replaceChildren();
   if (!_actionButtons || _actionButtons.length === 0) {
     bar.innerHTML = '<span style="font-size:11px;color:var(--text-faint);">暂无快捷按钮</span>';
     return;
@@ -528,10 +528,10 @@ if (editActionBtn) {
     document.body.appendChild(modal);
 
     var listEl = modal.querySelector("#modalButtonsList");
-    var editList = JSON.parse(JSON.stringify(_actionButtons));
+    var editList = structuredClone(_actionButtons);
 
     function renderModalList() {
-      listEl.innerHTML = "";
+      listEl.replaceChildren();
       editList.forEach(function (item, idx) {
         var card = document.createElement("div");
         card.style.cssText = "padding:8px;border:1px solid var(--border-color, rgba(255,255,255,0.08));border-radius:6px;background:rgba(255,255,255,0.02);display:flex;flex-direction:column;gap:6px;";

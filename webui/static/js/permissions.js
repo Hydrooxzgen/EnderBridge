@@ -359,7 +359,7 @@ function editUser(username) {
 
 function fillRoleSelect() {
   var sel = $("modalRole");
-  sel.innerHTML = "";
+  sel.replaceChildren();
   for (var name in _allRoles) {
     var opt = document.createElement("option");
     opt.value = name;
@@ -636,7 +636,7 @@ function _promptAdminPassword(onConfirm) {
     onConfirm(pw, modal);
   }
   function doCancel() { cleanup(); }
-  function onKey(e) { if (e.key === "Enter") doConfirm(); if (e.key === "Escape") doCancel(); }
+  function onKey(e) { if (e.key === "Enter") { if (e.isComposing || e.keyCode === 229) return; e.preventDefault(); doConfirm(); } if (e.key === "Escape") doCancel(); }
   confirmBtn.addEventListener("click", doConfirm);
   cancelBtn.addEventListener("click", doCancel);
   $("adminPwInput").addEventListener("keydown", onKey);
