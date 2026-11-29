@@ -1,4 +1,6 @@
 # EnderBridge Wiki
+## 此项目从2026/11/29发布v1.1.3.1版本后将不再提供新功能更新，只会不定期提供安全补丁更新<br>如果你需要持续更新的、与此项目类似的为MCBE Websocket提供支持的项目，请前往[MCWSLoader](https://github.com/StarAwA117/MCWSLoader)
+## After the release of version v1.1.3.1 on 2026/11/29, this project will no longer provide new feature updates, and will only provide security patch updates from time to time.<br>If you need a continuously updated project similar to this one that provides support for MCBE Websocket, please go to [MCWSLoader](https://github.com/StarAwA117/MCWSLoader).
 
 > Minecraft 基岩版 (Bedrock Edition) 服务器端模组加载框架&管理平台
 > 通过 WebSocket 桥接游戏客户端，以「客户端 Mod / 服务端 Mod」两层架构加载扩展，并配备现代化 Web 管理面板与跨平台桌面/移动客户端。

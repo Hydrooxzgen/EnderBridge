@@ -15,6 +15,7 @@
     "axios": "^1.8.2",
     "tar": "^7.4.3",
     "uuid": "^11.1.0",
-    "brace-expansion": "^1.1.21"
+    "brace-expansion": "^1.1.21",
+    "follow-redirects": "^1.16.3"
   }
 }

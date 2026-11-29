@@ -240,7 +240,7 @@ function loadConfig() {
     var wh = data.config.webhookConfig || {};
     if ($("cfg-webhook-enabled")) $("cfg-webhook-enabled").checked = !!wh.enabled;
     if ($("cfg-webhook-throttle")) $("cfg-webhook-throttle").value = (wh.throttleSeconds !== undefined) ? wh.throttleSeconds : 3;
-    _webhookServices = Array.isArray(wh.services) ? JSON.parse(JSON.stringify(wh.services)) : [];
+    _webhookServices = Array.isArray(wh.services) ? structuredClone(wh.services) : [];
     renderWebhookServices();
   }).catch(function () {});
 }
@@ -362,7 +362,7 @@ if (aliasToggle) {
     if (this.checked) {
       // 开启别名:若当前为空则填充默认值
       if (!cfgData.commandAliases || Object.keys(cfgData.commandAliases).length === 0) {
-        cfgData.commandAliases = JSON.parse(JSON.stringify(DEFAULT_COMMAND_ALIASES));
+        cfgData.commandAliases = structuredClone(DEFAULT_COMMAND_ALIASES);
         toast(t("cfg.jsDefaultLoaded"), "ok");
       }
     } else {
@@ -454,7 +454,7 @@ function startXboxLogin() {
   if (modal) modal.style.display = "";
   if (step1) step1.style.display = "";
   if (step2) step2.style.display = "none";
-  if (result) { result.style.display = "none"; result.innerHTML = ""; }
+  if (result) { result.style.display = "none"; result.replaceChildren(); }
 }
 
 function startLoginProcess() {
@@ -1095,6 +1095,7 @@ function initBackupManager() {
   if (descInput) {
     descInput.addEventListener("keydown", function (e) {
       if (e.key === "Enter") {
+        if (e.isComposing || e.keyCode === 229) return;
         e.preventDefault();
         doCreateBackup();
       }

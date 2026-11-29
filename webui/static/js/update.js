@@ -320,7 +320,7 @@ function loadSecurityAudit() {
       // 依赖包列表
       var tbody = $("secAuditList");
       if (tbody) {
-        tbody.innerHTML = "";
+        tbody.replaceChildren();
         var packages = res.packages || [];
         packages.forEach(function (pkg) {
           var tr = document.createElement("tr");

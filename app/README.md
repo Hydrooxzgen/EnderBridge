@@ -1,4 +1,6 @@
 # EnderBridge Manage Desktop (Android )App
+# 警告：已废弃的项目！
+# Warning: Deprecated Project!
 
 基于 **.NET 10 + Avalonia UI 12** 构建的现代化跨平台桌面与移动端客户端。
 

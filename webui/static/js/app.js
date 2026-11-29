@@ -315,6 +315,8 @@ function getPreferredTheme() {
 }
 
 function applyTheme(theme) {
+  var meta = document.querySelector('meta[name="color-scheme"]');
+  if (meta) meta.content = theme;
   document.documentElement.setAttribute('data-theme', theme);
   localStorage.setItem(THEME_KEY, theme);
   updateThemeIcon(theme);
@@ -347,6 +349,11 @@ function initTheme() {
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener("change", function (e) {
     if (!localStorage.getItem(THEME_KEY)) {
       applyTheme(e.matches ? "dark" : "light");
+    }
+  });
+  window.addEventListener("storage", function (e) {
+    if (e.key === THEME_KEY && e.newValue) {
+      applyTheme(e.newValue);
     }
   });
 }

@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EnderBridge - Mod 管理</title>
+<meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="/static/css/style.css">
-<script>document.documentElement.setAttribute('data-theme',localStorage.getItem('enderbridge_theme')||(window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'));</script>
+<script>(function(){try{var t=localStorage.getItem("enderbridge_theme");var m=document.querySelector('meta[name="color-scheme"]');if(t==="light"||t==="dark"){if(m)m.content=t;document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme:light)").matches){document.documentElement.setAttribute("data-theme","light");}else{document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script>
 </head>
 <body>
 <aside class="sidebar" data-auto-sidebar></aside>

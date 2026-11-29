@@ -149,7 +149,11 @@ if (durSel) durSel.addEventListener("change", function () {
 // 回车封禁
 var banIpInput = $("banIpInput");
 if (banIpInput) banIpInput.addEventListener("keydown", function (e) {
-  if (e.key === "Enter") { $("banBtn").click(); }
+  if (e.key === "Enter") {
+    if (e.isComposing || e.keyCode === 229) return;
+    e.preventDefault();
+    $("banBtn").click();
+  }
 });
 
 // 刷新
