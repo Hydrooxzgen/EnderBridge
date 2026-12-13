@@ -47,8 +47,8 @@
 
 # ⛏️ EnderBridge
 
-### 此项目从2026/11/29发布v1.1.3.1版本后将不再提供新功能更新，只会不定期提供安全补丁更新<br>这是因为MOJANG在MCBE 26.7 版本中禁止了WS跨房间链接。
-### After the release of version v1.1.3.1 on 2026/11/29, this project will no longer provide new feature updates, and will only provide security patch updates from time to time.<br>This is because Mojang banned cross-room WS connections in MCBE version 26.7.
+### 此项目从2026/11/29发布v1.1.3.1版本后将不再提供更新
+### After the release of version v1.1.3.1 on 2026/11/29, this project will no longer provide updates.
 > Minecraft 基岩版（Bedrock Edition）服务器端模组加载框架 —— 通过 WebSocket 桥接游戏客户端, 加载并运行你的自定义模组。
 > A mod loader framework for Minecraft Bedrock Edition — bridges the game client over WebSocket and loads your custom mods.
 
